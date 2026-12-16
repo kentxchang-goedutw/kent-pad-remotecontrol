@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a2340">
+<title>區網遠端操作</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="loginForm">
+    <img src="icon.png" alt="" width="88" height="88">
+    <h1>區網遠端操作</h1>
+    <label for="password">連線密碼</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary">登入</button>
+    <p id="loginMessage" role="alert"></p>
+  </form>
+  <footer>Made by <a href="https://kentxchang.blogspot.tw" target="_blank" rel="noopener">阿剛老師</a><br>非商業授權 PolyForm Noncommercial 1.0.0,禁止販售</footer>
+</main>
+
+<div id="remote" hidden>
+  <div id="view">
+    <canvas id="screen"></canvas>
+    <svg id="cursor" viewBox="0 0 12 19"><path d="M1 1v14l3.5-3 2.5 6 2.5-1-2.5-6H11z"/></svg>
+  </div>
+  <p id="notice" role="status" hidden></p>
+
+  <div id="padButtons" hidden>
+    <button id="padLeft" tabindex="-1">左鍵</button>
+    <button id="padRight" tabindex="-1">右鍵</button>
+  </div>
+
+  <div id="dock" class="collapsed">
+    <form id="linkPanel" class="panel" hidden>
+      <label for="link">貼上網址,電腦會用預設瀏覽器開啟</label>
+      <div class="field">
+        <input id="link" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="https://">
+        <button class="primary">在電腦開啟</button>
+      </div>
+    </form>
+    <div id="textPanel" class="panel" hidden>
+      <textarea id="text" rows="3" aria-label="文字" placeholder="在這裡打字或貼上文字"></textarea>
+      <div class="buttons">
+        <button id="sendText" class="primary">輸入到遠端</button>
+        <button id="setClipboard">放到遠端剪貼簿</button>
+        <button id="getClipboard">取得遠端剪貼簿</button>
+        <button id="copyText">複製到本機</button>
+      </div>
+    </div>
+    <div id="keysPanel" class="panel buttons" hidden>
+      <button data-keys="Escape">Esc</button>
+      <button data-keys="Tab">Tab</button>
+      <button data-keys="Enter">Enter</button>
+      <button data-keys="Backspace">退格</button>
+      <button data-keys="Delete">Delete</button>
+      <button data-keys="ArrowLeft" aria-label="左">←</button>
+      <button data-keys="ArrowUp" aria-label="上">↑</button>
+      <button data-keys="ArrowDown" aria-label="下">↓</button>
+      <button data-keys="ArrowRight" aria-label="右">→</button>
+      <button data-keys="MetaLeft">Win</button>
+      <button data-keys="MetaLeft+KeyD">顯示桌面</button>
+      <button data-keys="AltLeft+Tab">Alt+Tab</button>
+      <button data-keys="AltLeft+F4">Alt+F4</button>
+      <button data-keys="ControlLeft+KeyC">Ctrl+C</button>
+      <button data-keys="ControlLeft+KeyV">Ctrl+V</button>
+      <button data-keys="ControlLeft+KeyX">Ctrl+X</button>
+      <button data-keys="ControlLeft+KeyZ">Ctrl+Z</button>
+      <button data-keys="ControlLeft+KeyA">Ctrl+A</button>
+      <button data-keys="ControlLeft+KeyS">Ctrl+S</button>
+      <button data-keys="ControlLeft+KeyW">Ctrl+W</button>
+      <button data-keys="MetaLeft+Space">切換輸入法</button>
+    </div>
+    <div id="toolbar">
+      <span id="tools" hidden>
+        <button id="showLink" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.5 1.5M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>網址</button>
+        <button id="showText" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2.5h6v4H9zM8 12h8M8 16h5"/></svg>文字</button>
+        <button id="showKeys" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>快捷鍵</button>
+        <button id="touchMode"><svg viewBox="0 0 24 24"><path class="direct" d="M12 2v5M12 17v5M2 12h5M17 12h5M12 12h.01M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/><path class="pad" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 15h18M12 15v5"/></svg><span id="touchModeName"></span></button>
+        <button id="fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>全螢幕</button>
+        <button id="disconnect"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 7a8 8 0 1 0 11.4 0"/></svg>斷線</button>
+      </span>
+      <button id="collapse" aria-label="展開工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path class="close" d="M6 9l6 6 6-6"/><path class="open" d="M4 7h16M4 12h16M4 17h16"/></svg><span class="close">收合</span></button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
