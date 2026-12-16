@@ -1,0 +1,90 @@
+:root {
+  --ink: #f2fbfa; --soft: #a9c8cf; --line: #bff5ec38; --teal: #3fe0c8; --gold: #ffd98a;
+  --glass: #0b2438e8;
+  --gold-fill: linear-gradient(135deg, #ffe9a6, #ffc857 55%, #f59a45);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #07131f; color: var(--ink); font: 16px/1.5 system-ui, "Microsoft JhengHei", sans-serif; }
+button, input, textarea { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 12px; }
+button { min-height: 42px; padding: 4px 14px; background: #ffffff1f; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background .15s, transform .1s; }
+@media (hover: hover) { button:hover { background: #ffffff38; } }
+button:active { transform: scale(.96); }
+input, textarea { background: #04141f99; padding: 9px 13px; min-width: 0; }
+input::placeholder, textarea::placeholder { color: #8fb0b9; }
+.primary, .primary:hover { background: var(--gold-fill); border-color: transparent; color: #2b1a05; font-weight: 700; }
+.primary:hover { filter: brightness(1.07); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- 登入 ---------- */
+#login {
+  height: 100%; overflow: auto; padding: 24px 20px; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 20px;
+  background:
+    radial-gradient(70% 60% at 10% 0%, #19d3b58c, transparent),
+    radial-gradient(60% 55% at 100% 100%, #f59a4559, transparent),
+    radial-gradient(60% 60% at 95% 5%, #2f6bff47, transparent),
+    linear-gradient(150deg, #0a4a58, #0a2340 50%, #0b1230);
+}
+#loginForm {
+  width: min(370px, 100%); padding: 32px 28px 22px; display: grid; gap: 10px;
+  background: #ffffff1a; border: 1px solid var(--line); border-radius: 24px;
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 60px #020a1480, inset 0 1px #ffffff33;
+}
+#loginForm img { justify-self: center; filter: drop-shadow(0 10px 18px #020a1480); }
+#loginForm h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 12px; text-align: center; }
+#loginForm label { color: var(--soft); font-size: 14px; }
+#loginForm button { min-height: 48px; margin-top: 6px; }
+#loginMessage { color: #ffc4b0; margin: 0; min-height: 1.5em; text-align: center; font-size: 15px; }
+footer { color: var(--soft); font-size: 13px; text-align: center; }
+footer a { color: var(--gold); }
+
+/* ---------- 遠端畫面 ---------- */
+#remote { position: fixed; inset: 0 0 auto 0; height: 100%; background: radial-gradient(80% 70% at 50% 100%, #0d3a4c, #07131f); }
+#view { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+#cursor { position: absolute; left: 0; top: 0; width: 15px; height: 24px; margin: -1px; pointer-events: none; }
+#cursor path { fill: #fff; stroke: #000; }
+#notice {
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); margin: 0; padding: 8px 18px;
+  width: max-content; max-width: 90vw; pointer-events: none; overflow-wrap: anywhere;
+  background: var(--glass); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #020a1480;
+}
+
+/* ---------- 觸控板模式的虛擬左右鍵 ---------- */
+#padButtons button {
+  position: absolute; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(36vw, 170px); height: 64px;
+  background: #0b243899; box-shadow: 0 8px 24px #020a1480, inset 0 1px #ffffff24; touch-action: none; -webkit-touch-callout: none;
+}
+#padLeft { left: calc(10px + env(safe-area-inset-left)); }
+#padRight { right: calc(10px + env(safe-area-inset-right)); }
+#padButtons .held { background: #3fe0c866; border-color: var(--teal); }
+/* 工具列展開時往上移,開啟面板時隱藏 */
+#padButtons:has(~ #dock:not(.collapsed)) button { bottom: calc(86px + env(safe-area-inset-bottom)); }
+#padButtons:has(~ #dock .panel:not([hidden])) { display: none; }
+
+/* ---------- 工具列 ---------- */
+#dock { position: absolute; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 16px); display: grid; gap: 8px; justify-items: center; }
+#dock.collapsed { opacity: .6; }
+.panel, #toolbar { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px #020a1499, inset 0 1px #ffffff24; }
+.panel { width: min(580px, calc(100vw - 16px)); max-height: 46vh; overflow: auto; }
+.buttons { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+#textPanel textarea { display: block; width: 100%; margin-bottom: 8px; resize: vertical; }
+#linkPanel label { display: block; color: var(--soft); font-size: 14px; margin: 0 2px 6px; }
+.field { display: flex; gap: 8px; }
+.field input { flex: 1; }
+.field button { flex: none; }
+
+#toolbar, #tools { display: flex; gap: 4px; white-space: nowrap; }
+#toolbar { padding: 6px; }
+#toolbar button { min-height: 52px; min-width: 62px; padding: 4px 8px; display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 13px; line-height: 1.3; background: transparent; border-color: transparent; }
+#toolbar svg { width: 22px; height: 22px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { #toolbar button:hover { background: #ffffff24; } }
+#tools button[aria-expanded="true"] { background: #3fe0c830; border-color: #3fe0c866; }
+#disconnect svg { stroke: #ff9d78; }
+#toolbar #collapse { min-width: 44px; }
+#touchMode.pad .direct, #touchMode:not(.pad) .pad { display: none; }
+#collapse svg { stroke: var(--soft); }
+#collapse[aria-expanded="true"] .open, #collapse[aria-expanded="false"] .close { display: none; }
+@media (max-width: 420px) { #toolbar, #tools { gap: 2px; } #toolbar button { min-width: 44px; padding: 4px 3px; } #toolbar #collapse { min-width: 38px; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
