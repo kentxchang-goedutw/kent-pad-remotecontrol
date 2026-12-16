@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19d3b5"/><stop offset=".48" stop-color="#0b7fa8"/><stop offset="1" stop-color="#16246b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".1" r=".75">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c3350"/><stop offset="1" stop-color="#071426"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#ffcb5c"/><stop offset="1" stop-color="#f08a3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#bg)"/>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#glow)"/>
+  <!-- 螢幕 -->
+  <path d="M104 182h48l6 24h-60z" fill="#d5f5f2"/>
+  <rect x="78" y="202" width="100" height="13" rx="6.5" fill="#fff"/>
+  <rect x="34" y="50" width="188" height="136" rx="20" fill="#fff"/>
+  <rect x="46" y="62" width="164" height="112" rx="10" fill="url(#glass)"/>
+  <!-- 無線訊號 -->
+  <g class="detail" fill="none" stroke="#3fe0c8" stroke-width="10" stroke-linecap="round">
+    <path d="M150 84a40 40 0 0 1 40 40" opacity=".95"/>
+    <path d="M150 106a18 18 0 0 1 18 18" opacity=".7"/>
+  </g>
+  <!-- 游標 -->
+  <path d="M84 78v84l21-18 15 34 20-9-15-33 28-3z" fill="url(#gold)" stroke="#071426" stroke-width="7" stroke-linejoin="round"/>
+</svg>
