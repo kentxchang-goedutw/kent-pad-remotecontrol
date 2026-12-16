@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- 只用到系統匣圖示與剪貼簿 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyTitle>區網遠端操作</AssemblyTitle>
+    <Product>區網遠端操作</Product>
+    <Company>阿剛老師</Company>
+    <Copyright>Copyright © 2026 阿剛老師(https://kentxchang.blogspot.tw)</Copyright>
+    <SatelliteResourceLanguages>zh-Hant</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 避免與 WPF 的同名類別衝突 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <EmbeddedResource Include="wwwroot\*" LogicalName="%(Filename)%(Extension)" />
+    <Resource Include="wwwroot\icon.png" Link="icon.png" />
+  </ItemGroup>
+
+</Project>
